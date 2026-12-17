@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOAT – Group Oral Assessment Tool</title>
+<meta name="description" content="GOAT is a desktop tool that helps instructors run group oral exams: teams, question pools, grading and final grades.">
+<style>
+  :root {
+    --maroon: #6b1d2a;
+    --maroon-dark: #4a1119;
+    --gold: #c99a2e;
+    --paper: #fbfaf8;
+    --ink: #232022;
+    --muted: #5d575a;
+    --line: #ddd6d0;
+    --serif: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 1.05rem/1.65 var(--serif);
+  }
+  a { color: var(--maroon); text-underline-offset: 2px; }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* Navigation */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--maroon-dark); color: #fff;
+  }
+  header.site .bar {
+    max-width: 62rem; margin: 0 auto; padding: .7rem 1.25rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+  }
+  header.site .brand { font: 700 1.05rem var(--sans); color: #fff; text-decoration: none; margin-right: auto; }
+  header.site nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font: .92rem var(--sans); }
+  header.site nav a { color: #f1e7e8; text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
+  header.site nav a:hover { border-bottom-color: var(--gold); }
+  header.site nav a.dept { color: var(--gold); }
+
+  /* Hero */
+  .hero { background: var(--maroon); color: #fff; }
+  .hero .inner { max-width: 62rem; margin: 0 auto; padding: 4rem 1.25rem 3.5rem; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 .75rem; font-weight: 700; letter-spacing: -.01em; }
+  .hero p { max-width: 40rem; margin: 0; font-size: 1.2rem; color: #f1e7e8; }
+  .hero .course { margin-top: 1.5rem; font: .95rem var(--sans); color: #e3cfd2; }
+
+  main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding-top: 3.5rem; }
+  h2 { font-size: 1.9rem; margin: 0 0 1rem; color: var(--maroon-dark); border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: .15rem; }
+  h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
+  .prose { max-width: 42rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  /* Team */
+  .team { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem; }
+  .team li { display: flex; gap: 1rem; align-items: flex-start; }
+  .team img, .team .avatar {
+    width: 4.5rem; height: 4.5rem; border-radius: 50%; flex: none; object-fit: cover;
+    background: var(--line);
+  }
+  .team .avatar { display: grid; place-items: center; font: 700 1.3rem var(--sans); color: var(--maroon-dark); }
+  .team p { margin: 0; font-size: .97rem; color: var(--muted); }
+  .team .role { font: .85rem var(--sans); color: var(--maroon); margin-bottom: .25rem; }
+
+  /* Link lists */
+  .links { list-style: none; padding: 0; margin: 0; max-width: 42rem; }
+  .links li { padding: .8rem 0; border-top: 1px solid var(--line); }
+  .links li:last-child { border-bottom: 1px solid var(--line); }
+  .links a { font-weight: 700; }
+  .links span { display: block; font-size: .95rem; color: var(--muted); }
+  .updated { font: .85rem var(--sans); color: var(--muted); margin-top: .75rem; }
+
+  footer { border-top: 1px solid var(--line); font: .9rem var(--sans); color: var(--muted); }
+  footer .inner { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top">GOAT</a>
+    <nav aria-label="Primary">
+      <a href="#vision">Vision</a>
+      <a href="#team">Team</a>
+      <a href="#code">Code</a>
+      <a href="#report">Report</a>
+      <a href="#presentations">Presentations</a>
+      <a class="dept" href="https://computing.calvin.edu/">Calvin Computer Science</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="inner">
+    <h1>GOAT: Group Oral Assessment Tool</h1>
+    <p>A desktop app that helps university instructors run group oral exams, from forming teams to computing final grades.</p>
+    <div class="course">CS/DATA 396 · Calvin University · Fall 2026 · Fraol Maru and Kofi Baah Nyarko</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- VISION: two to three paragraphs, updated from your proposal -->
+  <section id="vision">
+    <h2>Vision</h2>
+    <div class="prose">
+      <p><strong>Vision.</strong> Instructors should be able to run fair, well-organized group oral exams without juggling spreadsheets and paper. GOAT keeps teams, question pools, grading and final grades in one tool that stays on the instructor&rsquo;s own computer.</p>
+      <p>GOAT lets instructors manage student teams, give timed oral exams with randomized questions, grade pre-work and peer reviews, compute weighted final grades in a report card, and keep a shareable question bank. The project started from an existing Tkinter program written before this semester.</p>
+      <p>This semester we gave GOAT a lasting foundation. We moved it to a single PySide6 application with separate data, service and screen layers, added Light, Dark and System themes across all six tools, and removed the old Tkinter engine from the running app. The test suite grew from 82 to 247 tests so grading results stay the same as the code changes. Next, we plan to verify the macOS build, settle how the database is protected, and test the new interface with instructors.</p>
+    </div>
+  </section>
+
+  <!-- TEAM: one to two sentences each; photos optional -->
+  <section id="team">
+    <h2>Team</h2>
+    <ul class="team">
+      <li>
+        <!-- Swap the avatar div for: <img src="images/firstname.jpg" alt="Photo of Full Name"> -->
+        <div class="avatar" aria-hidden="true">FM</div>
+        <div>
+          <h3>Fraol Maru</h3>
+          <div class="role">Role, e.g. Team lead</div>
+          <p>One or two sentences: major, interests, and what they work on in this project.</p>
+        </div>
+      </li>
+      <li>
+        <div class="avatar" aria-hidden="true">KN</div>
+        <div>
+          <h3>Kofi Baah Nyarko</h3>
+          <div class="role">Role</div>
+          <p>One or two sentences.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="code">
+    <h2>Code</h2>
+    <ul class="links">
+      <li>
+        <a href="https://github.com/markrtaylor8-dev/GOAT">GOAT repository on GitHub</a>
+        <span>Source code, setup instructions, and issue tracker.</span>
+      </li>
+      <!-- Add more repositories or a live demo if you have them -->
+    </ul>
+  </section>
+
+  <section id="report">
+    <h2>Report</h2>
+    <ul class="links">
+      <li>
+        <a href="docs/project-proposal.pdf">Project proposal (current version)</a>
+        <span>Includes all updates made since the original proposal.</span>
+      </li>
+    </ul>
+    <p class="updated">Last updated: DATE</p>
+  </section>
+
+  <section id="presentations">
+    <h2>Presentations</h2>
+    <ul class="links">
+      <li>
+        <a href="docs/status-report-slides.pdf">Status report presentation</a>
+        <span>Slides from our status report, DATE.</span>
+      </li>
+    </ul>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="inner">
+    GOAT · <a href="https://computing.calvin.edu/">Department of Computer Science, Calvin University</a>
+  </div>
+</footer>
+
+</body>
+</html>
